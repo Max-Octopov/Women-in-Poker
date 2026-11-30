@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Women in Poker",
-  url: "https://go.octopipoker.ai/womeninpoker/",
+  url: "https://go.octopipoker.ai/women-in-poker/",
   tagline: "A global poker community for women",
   description:
     "Women in Poker is a global community for women who play poker, with a free education program built in: the My First Solver course, monthly video lectures with coach Victoria Livschitz, weekly practice, a private Discord and an Octopi group. Founded by Octopi Poker and Ladies of the Hippodrome League.",
