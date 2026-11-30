@@ -8,6 +8,12 @@
       "port": 3200
     },
     {
+      "name": "site-static",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server@14.1.1", "out", "-p", "5174", "-c-1", "--silent"],
+      "port": 5174
+    },
+    {
       "name": "backup-static",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "http-server@14.1.1", "_backup-concept-octopi-template", "-p", "5173", "-c-1", "--silent"],
