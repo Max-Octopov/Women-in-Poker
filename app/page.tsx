@@ -81,6 +81,13 @@ function FounderIcon({ name }: { name: string }) {
           <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6L12 16.6l-5 2.6 1-5.6-4-3.9 5.5-.8L12 3.8Z" />
         </svg>
       );
+    case "globe":
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5Z" />
+        </svg>
+      );
     default: // people
       return (
         <svg {...p}>
@@ -252,28 +259,16 @@ export default function Home() {
                   <div className="relative -mt-8 flex flex-1 flex-col rounded-[1.75rem] border border-white/70 bg-[#fcf5f0] px-7 pb-8 pt-7 sm:px-8">
                     <p className="eyebrow !text-burgundy-ink">{p.role}</p>
                     <h3 className="mt-3 text-[2.25rem] text-burgundy">{p.name}</h3>
-                    {"points" in p ? (
-                      <ul className="mt-5 space-y-3.5 border-t border-line-burgundy pt-5 text-[0.9375rem] text-burgundy-ink/90">
-                        {p.points.map((pt) => (
-                          <li key={pt.text} className="flex items-center gap-4">
-                            <span className="shrink-0 text-burgundy">
-                              <FounderIcon name={pt.icon} />
-                            </span>
-                            {pt.text}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <>
-                        <p className="mt-1 font-display text-xl italic text-burgundy">{p.org}</p>
-                        <div className="mt-5 flex gap-4 border-t border-line-burgundy pt-5 text-[0.9375rem] text-burgundy-ink/90">
-                          <span className="shrink-0 pt-0.5 text-burgundy">
-                            <FounderIcon name="people" />
+                    <ul className="mt-5 space-y-3.5 border-t border-line-burgundy pt-5 text-[0.9375rem] text-burgundy-ink/90">
+                      {p.points.map((pt) => (
+                        <li key={pt.text} className="flex items-center gap-4">
+                          <span className="shrink-0 text-burgundy">
+                            <FounderIcon name={pt.icon} />
                           </span>
-                          <p>{p.bio}</p>
-                        </div>
-                      </>
-                    )}
+                          {pt.text}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </article>
               ))}

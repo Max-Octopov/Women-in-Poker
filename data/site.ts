@@ -78,13 +78,17 @@ export const people = [
   {
     initials: "KC",
     name: "Kerryjane Craigie",
-    role: "Co-founder & Partner",
+    role: "Co-founder and Partner",
     org: "Ladies of the Hippodrome League",
     photo: "images/coach-kerryjane.webp",
     // source photo has a cream rounded frame baked in — zoom slightly to crop it out
     photoClass: "scale-[1.07]",
-    // TODO: real bio
-    bio: "Kerryjane brings the Ladies of the Hippodrome League community to Women in Poker, connecting women players in the UK and beyond.",
+    points: [
+      { icon: "spade", text: "Director of Poker, Hippodrome Casino, London" },
+      { icon: "star", text: "PokerStars Team Ambassador for Women" },
+      { icon: "globe", text: "WPA - Vice President, International" },
+      { icon: "people", text: "Connecting women players in the UK, Europe and beyond" },
+    ],
   },
 ] as const;
 
