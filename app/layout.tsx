@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
     url: site.url,
-    images: [{ url: "images/og-image.jpg", width: 1200, height: 630, alt: "Women in Poker — a free global study group for women" }],
+    images: [{ url: "images/og-image.jpg", width: 1200, height: 630, alt: "Women in Poker — a global poker community for women" }],
   },
   twitter: {
     card: "summary_large_image",

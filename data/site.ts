@@ -101,7 +101,7 @@ export const faq = [
     q: "Is there an additional cost to join the Women in Poker program?",
     // Paragraphs; the promo code is rendered bold.
     a: [
-      "No! The Women in Poker program is included at no extra cost with an Octopi Personal or Professional membership. This includes full access to the My First Solver course, monthly video lectures, weekly study assignments, and a private women's study group.",
+      "The Women in Poker program is available to Octopi Personal and Professional members. It includes full access to the My First Solver course, monthly video lectures, weekly study assignments, and a private women's study group.",
       "If you're already a Personal or Professional member, there's nothing extra to pay. If you're not yet a member, you can sign up using the code Poker4Women at checkout.",
     ],
   },

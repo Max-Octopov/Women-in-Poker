@@ -170,12 +170,10 @@ export default function Home() {
                 <span className="whitespace-nowrap">in Poker</span>
               </h1>
               <p className="mt-6 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] italic leading-tight text-champagne">
-                A free global study group for women.
+                A global poker community for women.
               </p>
               <p className="mt-6 max-w-xl text-mauve">
-                A free poker community for women who want to learn, improve, and grow together. Join expert-led
-                monthly lectures, weekly practice, and a supportive network of women who share your passion for the
-                game. Open to all women, anywhere in the world. Join and leave at any time.
+                Connect with women who share your passion for poker. Improve your skills through expert-led monthly lectures, weekly practice, and a supportive community where you can learn, share experiences, and grow together. Join and leave at any time.
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap [&>a]:whitespace-nowrap">
                 <a href={site.joinUrl} className="btn-gold">
