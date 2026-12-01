@@ -50,6 +50,48 @@ function IconCalendarGrid() {
   );
 }
 
+/* Line icons for the Octopi platform tools (same stroke style as the founder icons). */
+function PlatformIcon({ name }: { name: string }) {
+  const p = { ...iconProps, width: 30, height: 30 };
+  switch (name) {
+    case "The Trainer": // target: drilling spots
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+          <path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3" />
+        </svg>
+      );
+    case "Sim Library": // range grid
+      return (
+        <svg {...p}>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+          <path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17" />
+          <path d="M3.9 3.9h5v5h-5zM9.6 9.6h4.8v4.8H9.6z" fill="currentColor" stroke="none" opacity="0.35" />
+        </svg>
+      );
+    case "The Vault": // vault door with dial
+      return (
+        <svg {...p}>
+          <rect x="3" y="3.5" width="18" height="16" rx="2" />
+          <circle cx="12" cy="11.5" r="4.2" />
+          <path d="M12 7.3v1.5M12 14.2v1.5M7.8 11.5h1.5M14.7 11.5h1.5" />
+          <circle cx="12" cy="11.5" r="1.1" />
+          <path d="M6.5 19.5v1.5M17.5 19.5v1.5" />
+        </svg>
+      );
+    default: // Octopi Academy: graduation cap
+      return (
+        <svg {...p}>
+          <path d="m12 4.5 9.5 4.5L12 13.5 2.5 9 12 4.5Z" />
+          <path d="M6.5 11v4.6c0 1.4 2.5 2.9 5.5 2.9s5.5-1.5 5.5-2.9V11" />
+          <path d="M21.5 9v5.5" />
+        </svg>
+      );
+  }
+}
+
 /* Small line icons for the founder cards. */
 function FounderIcon({ name }: { name: string }) {
   const p = { ...iconProps, width: 24, height: 24 };
@@ -259,7 +301,10 @@ export default function Home() {
             <ul className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
               {platform.map((f) => (
                 <li key={f.title} className="bg-plum p-6">
-                  <h3 className="text-2xl text-champagne">{f.title}</h3>
+                  <span className="block text-champagne">
+                    <PlatformIcon name={f.title} />
+                  </span>
+                  <h3 className="mt-4 text-2xl text-champagne">{f.title}</h3>
                   <p className="mt-2 text-sm text-mauve">{f.text}</p>
                 </li>
               ))}
@@ -275,7 +320,7 @@ export default function Home() {
               {plans.map((pl) => (
                 <article
                   key={pl.name}
-                  className={`relative flex flex-col border px-6 pb-6 pt-7 ${
+                  className={`relative flex flex-col rounded-[0.625rem] border px-6 pb-6 pt-7 ${
                     pl.featured ? "border-champagne bg-plum-lift" : "border-line bg-night/60"
                   }`}
                 >
@@ -301,9 +346,19 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm text-mauve-dim">
-              <span className="text-champagne">Free for members:</span> coaching with Victoria Livschitz and the My First Solver
-              course. The 90-day offer renews as Professional Monthly; switch or cancel anytime. Any plan works. You stay in Women in Poker as long as your plan is active.
+            <p className="mt-8 flex items-start gap-4 text-lg text-ivory [&_strong]:[text-shadow:0_0_18px_rgb(226_191_160/0.65),0_0_2px_rgb(226_191_160/0.4)]">
+              <span
+                className="mt-[0.55em] h-2 w-2 shrink-0 rotate-45 bg-champagne shadow-[0_0_12px_3px_rgb(226_191_160/0.6)]"
+                aria-hidden="true"
+              />
+              <span>
+                <strong className="font-semibold text-champagne-light">Club benefits with any plan:</strong> free coaching with
+                Victoria Livschitz and the <strong className="font-semibold text-champagne-light">My First Solver course, free.</strong>
+              </span>
+            </p>
+            <p className="mt-4 text-sm text-mauve-dim">
+              The 90-day offer renews as Professional Monthly; switch or cancel anytime. Any plan works. You stay in Women in Poker
+              as long as your plan is active.
             </p>
           </div>
         </section>
