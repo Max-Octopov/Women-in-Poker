@@ -20,9 +20,10 @@ export function StickyNav({ logo }: { logo: React.ReactNode }) {
     >
       <div className="container-wide flex h-16 items-center gap-6 md:h-20">
         {logo}
-        <nav className="ml-auto hidden items-center gap-6 whitespace-nowrap text-[0.6875rem] xl:gap-8 font-semibold uppercase tracking-[0.24em] text-mauve lg:flex">
-          <a href="#program" className="transition-colors hover:text-champagne">What’s inside</a>
+        <nav className="ml-auto hidden items-center gap-5 whitespace-nowrap text-[0.6875rem] xl:gap-8 font-semibold uppercase tracking-[0.24em] text-mauve lg:flex">
           <a href="#founders" className="transition-colors hover:text-champagne">Founders</a>
+          <a href="#membership" className="transition-colors hover:text-champagne">Membership</a>
+          <a href="#program" className="transition-colors hover:text-champagne">What’s inside</a>
           <a href="#lectures" className="transition-colors hover:text-champagne">Lectures</a>
           <a href="#join" className="transition-colors hover:text-champagne">How to join</a>
           <a href="#faq" className="transition-colors hover:text-champagne">FAQ</a>

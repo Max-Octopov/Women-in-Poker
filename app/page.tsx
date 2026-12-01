@@ -1,6 +1,6 @@
 import { Emblem } from "@/components/Emblem";
 import { CopyCode, LectureDates, StickyNav } from "@/components/Interactive";
-import { faq, people, program, site } from "@/data/site";
+import { faq, people, plans, platform, program, site } from "@/data/site";
 
 function Arrow() {
   return (
@@ -186,45 +186,16 @@ export default function Home() {
                 <a href={site.joinUrl} className="btn-gold">
                   Join the community <Arrow />
                 </a>
-                <a href="#program" className="btn-ghost">
-                  What’s inside
+                <a href="#membership" className="btn-ghost">
+                  Membership options
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ───────── PROGRAM ───────── */}
-        <section id="program" className="section">
-          <div className="container-site">
-            <SectionHead
-              eyebrow="What’s inside"
-              title="A community first."
-              accent="With a program built in."
-              sub="Women in Poker brings women players together from around the world. Every member gets five things — all free with a paid Octopi membership, and you can join at any time."
-            />
-            <ol className="mt-16 border-t border-line">
-              {program.map((p) => (
-                <li
-                  key={p.n}
-                  className="group grid gap-4 border-b border-line py-10 md:grid-cols-[7rem_1fr_1.1fr] md:items-baseline md:gap-10"
-                >
-                  <span className="display-numeral text-6xl md:text-7xl">{p.n}</span>
-                  <div>
-                    <h3 className="text-3xl transition-colors duration-500 group-hover:text-champagne md:text-4xl">{p.title}</h3>
-                    <p className="mt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-champagne">{p.tag}</p>
-                  </div>
-                  <p className="text-mauve">{p.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ───────── LIGHT BAND: FOUNDERS + LECTURES (one continuous background) ───────── */}
-        <div style={{ background: "radial-gradient(120% 60% at 20% 0%, var(--cream), var(--cream-deep))" }}>
         {/* ───────── FOUNDERS ───────── */}
-        <section id="founders" className="section relative overflow-hidden text-burgundy-ink">
+        <section id="founders" className="section relative overflow-hidden text-burgundy-ink" style={{ background: "radial-gradient(120% 60% at 20% 0%, var(--cream), var(--cream-deep))" }}>
           <div className="container-site grid gap-14 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] xl:gap-12">
             <div className="xl:pt-6">
               <p className="eyebrow mb-6 !text-burgundy-ink">
@@ -276,8 +247,96 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ───────── OCTOPI POKER: PLATFORM + MEMBERSHIP ───────── */}
+        <section id="membership" className="section bg-plum">
+          <div className="container-site">
+            <SectionHead
+              eyebrow="The platform"
+              title="Meet"
+              accent="Octopi Poker."
+              sub="Octopi Poker is a study platform for tournament players: GTO tools, real hands from the pros and courses from top coaches, on desktop or mobile. Women in Poker lives inside it."
+            />
+            <ul className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+              {platform.map((f) => (
+                <li key={f.title} className="bg-plum p-6">
+                  <h3 className="text-2xl text-champagne">{f.title}</h3>
+                  <p className="mt-2 text-sm text-mauve">{f.text}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-20">
+              <p className="eyebrow mb-4">Membership</p>
+              <h3 className="text-[clamp(1.875rem,3.5vw,2.75rem)]">
+                A paid Octopi plan <em className="text-champagne">is required.</em>
+              </h3>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {plans.map((pl) => (
+                <article
+                  key={pl.name}
+                  className={`relative flex flex-col border px-6 pb-6 pt-7 ${
+                    pl.featured ? "border-champagne bg-plum-lift" : "border-line bg-night/60"
+                  }`}
+                >
+                  {pl.badge ? (
+                    <p className="absolute -top-2.5 left-6 rounded-full bg-champagne px-3 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-night">
+                      {pl.badge}
+                    </p>
+                  ) : null}
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h4 className="font-display text-2xl">{pl.name}</h4>
+                    <p className="whitespace-nowrap">
+                      <span className="font-display text-3xl text-champagne">{pl.price}</span>
+                    </p>
+                  </div>
+                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-mauve-dim">{pl.per}</p>
+                  <p className="mt-4 text-sm text-mauve">{pl.line}</p>
+                  <a
+                    href={pl.href}
+                    className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-champagne transition-colors hover:text-champagne-light"
+                  >
+                    {pl.cta} <Arrow />
+                  </a>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-mauve-dim">
+              <span className="text-champagne">Free for members:</span> coaching with Victoria Livschitz and the My First Solver
+              course. The 90-day offer renews as Professional Monthly; switch or cancel anytime. Any plan works. You stay in Women in Poker as long as your plan is active.
+            </p>
+          </div>
+        </section>
+
+        {/* ───────── PROGRAM ───────── */}
+        <section id="program" className="section">
+          <div className="container-site">
+            <SectionHead
+              eyebrow="What’s inside"
+              title="How the program"
+              accent="works."
+              sub="Women in Poker brings women players together from around the world. Every member gets five things with their Octopi plan — the coaching and the course are free, and you can leave at any time."
+            />
+            <ol className="mt-16 border-t border-line">
+              {program.map((p) => (
+                <li
+                  key={p.n}
+                  className="group grid gap-4 border-b border-line py-10 md:grid-cols-[7rem_1fr_1.1fr] md:items-baseline md:gap-10"
+                >
+                  <span className="display-numeral text-6xl md:text-7xl">{p.n}</span>
+                  <div>
+                    <h3 className="text-3xl transition-colors duration-500 group-hover:text-champagne md:text-4xl">{p.title}</h3>
+                    <p className="mt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-champagne">{p.tag}</p>
+                  </div>
+                  <p className="text-mauve">{p.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* ───────── LECTURES ───────── */}
-        <section id="lectures" className="section relative overflow-hidden !pt-0 text-burgundy-ink">
+        <section id="lectures" className="section relative overflow-hidden text-burgundy-ink" style={{ background: "radial-gradient(120% 60% at 20% 0%, var(--cream), var(--cream-deep))" }}>
           <div className="container-site grid gap-16 xl:grid-cols-2 xl:gap-20">
             <div>
               <p className="eyebrow mb-6 !text-burgundy-ink">
@@ -319,50 +378,61 @@ export default function Home() {
           </div>
         </section>
 
-
-        </div>
-
         {/* ───────── HOW TO JOIN ───────── */}
-        <section id="join" className="section border-t border-line">
+        <section id="join" className="section">
           <div className="container-site">
             <SectionHead
               eyebrow="How to join"
-              title="Three ways"
+              title="Two steps"
               accent="in."
-              sub="Membership is voluntary and open to women everywhere — join whenever you’re ready and leave at any time."
+              sub="Already have a paid Octopi plan? Skip straight to step two."
             />
-            <div className="mt-16 grid gap-px bg-line md:grid-cols-3">
+            <div className="mt-16 grid gap-px bg-line lg:grid-cols-[1fr_2fr]">
               <article className="flex flex-col bg-night p-8 md:p-10">
                 <span className="display-numeral text-7xl">01</span>
-                <h3 className="mt-6 text-3xl">Click “Join now”</h3>
-                <p className="mt-3 text-mauve">The fastest way in — straight to the Women in Poker community on Octopi.</p>
+                <h3 className="mt-6 text-3xl">Get an Octopi plan</h3>
+                <p className="mt-3 text-mauve">Any paid plan works. New to Octopi? 90 Days for $90 is the best way to start.</p>
                 <div className="mt-auto pt-10">
-                  <a href={site.joinUrl} className="btn-gold w-full">
-                    Join now <Arrow />
+                  <a href="#membership" className="btn-ghost w-full">
+                    See the plans <Arrow />
                   </a>
                 </div>
               </article>
               <article className="flex flex-col bg-night p-8 md:p-10">
                 <span className="display-numeral text-7xl">02</span>
-                <h3 className="mt-6 text-3xl">Subscribe with our code</h3>
-                <p className="mt-3 text-mauve">Getting an Octopi Poker subscription? Use this code at checkout to join the community.</p>
-                <div className="mt-auto pt-10">
-                  <CopyCode />
-                </div>
-              </article>
-              <article className="flex flex-col bg-night p-8 md:p-10">
-                <span className="display-numeral text-7xl">03</span>
-                <h3 className="mt-6 text-3xl">Scan the QR code</h3>
-                <p className="mt-3 text-mauve">On another device? Scan to open the Women in Poker group invite.</p>
-                <div className="mt-auto pt-8">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="images/qr-women-in-poker.png"
-                    alt="QR code linking to the Women in Poker group on Octopi Poker"
-                    width={140}
-                    height={140}
-                    className="w-36 border border-line-gold bg-[#24232b] p-3"
-                  />
+                <h3 className="mt-6 text-3xl">Join the group</h3>
+                <p className="mt-3 text-mauve">Any one of these gets you in, as long as you have a paid plan.</p>
+                <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-6">
+                  <div className="flex flex-col">
+                    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-champagne">Invite link</p>
+                    <p className="mt-2 text-sm text-mauve">Straight to the Women in Poker group on Octopi.</p>
+                    <div className="mt-auto pt-6">
+                      <a href={site.joinUrl} className="btn-gold w-full">
+                        Join now <Arrow />
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-champagne">Code at checkout</p>
+                    <p className="mt-2 text-sm text-mauve">Buying a plan? Enter this code to join.</p>
+                    <div className="mt-auto pt-6">
+                      <CopyCode />
+                    </div>
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-champagne">QR code</p>
+                    <p className="mt-2 text-sm text-mauve">On another device? Scan to open the invite.</p>
+                    <div className="mt-auto pt-6">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="images/qr-women-in-poker.png"
+                        alt="QR code linking to the Women in Poker group on Octopi Poker"
+                        width={140}
+                        height={140}
+                        className="w-32 border border-line-gold bg-[#24232b] p-3"
+                      />
+                    </div>
+                  </div>
                 </div>
               </article>
             </div>
@@ -444,7 +514,7 @@ export default function Home() {
               Join the community <Arrow />
             </a>
             <p className="mt-5 text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-mauve-dim">
-              Free to join · Leave anytime
+              Octopi plan required · Leave anytime
             </p>
           </div>
         </section>
