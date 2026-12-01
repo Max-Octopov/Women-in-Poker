@@ -201,7 +201,7 @@ export default function Home() {
               eyebrow="What’s inside"
               title="A community first."
               accent="With a program built in."
-              sub="Women in Poker brings women players together from around the world. Every member gets five things — all free, and you can join at any time."
+              sub="Women in Poker brings women players together from around the world. Every member gets five things — all free with a paid Octopi membership, and you can join at any time."
             />
             <ol className="mt-16 border-t border-line">
               {program.map((p) => (
