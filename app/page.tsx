@@ -320,26 +320,36 @@ export default function Home() {
               {plans.map((pl) => (
                 <article
                   key={pl.name}
-                  className={`relative flex flex-col rounded-[0.625rem] border px-6 pb-6 pt-7 ${
+                  className={`relative flex flex-col rounded-[0.625rem] border px-7 pb-7 pt-8 ${
                     pl.featured ? "border-champagne bg-plum-lift" : "border-line bg-night/60"
                   }`}
                 >
                   {pl.badge ? (
-                    <p className="absolute -top-2.5 left-6 rounded-full bg-champagne px-3 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-night">
+                    <p className="absolute -top-2.5 left-7 rounded-full bg-champagne px-3 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-night">
                       {pl.badge}
                     </p>
                   ) : null}
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h4 className="font-display text-2xl">{pl.name}</h4>
-                    <p className="whitespace-nowrap">
-                      <span className="font-display text-3xl text-champagne">{pl.price}</span>
-                    </p>
-                  </div>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-mauve-dim">{pl.per}</p>
-                  <p className="mt-4 text-sm text-mauve">{pl.line}</p>
+                  <h4 className="font-display text-3xl leading-tight text-ivory">{pl.name}</h4>
+                  <p className="mt-1 font-display leading-tight text-mauve-dim">
+                    <span className="whitespace-nowrap">
+                      <span className="text-4xl text-champagne">{pl.price}</span>
+                      <span className="text-2xl">{pl.per}</span>
+                    </span>
+                    {pl.yearly ? (
+                      <>
+                        {" "}
+                        <span className="whitespace-nowrap">
+                          <span className="text-2xl">or </span>
+                          <span className="text-4xl text-champagne">{pl.yearly}</span>
+                          <span className="text-2xl"> /year</span>
+                        </span>
+                      </>
+                    ) : null}
+                  </p>
+                  <p className="mt-5 text-mauve">{pl.line}</p>
                   <a
                     href={pl.href}
-                    className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-champagne transition-colors hover:text-champagne-light"
+                    className="mt-auto inline-flex items-center gap-3 pt-7 text-xs font-semibold uppercase tracking-[0.18em] text-champagne transition-colors hover:text-champagne-light"
                   >
                     {pl.cta} <Arrow />
                   </a>
