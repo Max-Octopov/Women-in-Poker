@@ -58,7 +58,7 @@ export const plans = [
     badge: "",
     price: "$25",
     per: "/month",
-    yearly: "$160",
+    yearly: "$200",
     line: "Ranges, trainer drills and hand review for small-stakes tournaments.",
     cta: "Choose Personal",
     href: site.pricingUrl,
@@ -69,7 +69,7 @@ export const plans = [
     badge: "",
     price: "$75",
     per: "/month",
-    yearly: "$600",
+    yearly: "$750",
     line: "Everything in Personal, plus ICM, final tables and the full Vault.",
     cta: "Choose Professional",
     href: site.pricingUrl,
@@ -155,7 +155,7 @@ export const faq = [
     q: "Which Octopi plan should I choose?",
     a: [
       "New to Octopi? Start with 90 Days for $90: three months of the full Professional plan plus My First Solver and three bonus MTT courses — just $1 a day, our best value.",
-      "Prefer a regular plan? Personal is $25/month ($200/year) and Professional is $75/month ($600/year).",
+      "Prefer a regular plan? Personal is $25/month ($200/year) and Professional is $75/month ($750/year).",
     ],
   },
   {
